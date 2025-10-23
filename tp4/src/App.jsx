@@ -10,9 +10,10 @@ return ( <ThemeContext.Provider value={{ theme, toggleTheme }}> {children}
 function ThemeToggle() {
 const { theme, toggleTheme } = useContext(ThemeContext);
 return (
+
 <div>
 
-<h1> <UserList/> </h1>
+<h1><UserList/> </h1>
 
 <p>Thème actuel : {theme}</p>
 
