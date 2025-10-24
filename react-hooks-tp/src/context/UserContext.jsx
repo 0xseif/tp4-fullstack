@@ -1,15 +1,19 @@
-import React , {createContext , useContext,useState4,useEffect} from 'react'
+import React, { createContext, useState } from "react";
 
+const UserContext = createContext();
 
-const UserContext = () => {
+export function UserProvider({ children }) {
+  const [user, setUser] = useState({ name: "Sayf", connected: true });
+
+  const toggleConnection = () => {
+    setUser((prev) => ({ ...prev, connected: !prev.connected }));
+  };
+
   return (
-    <UserContext.Provider value={{
-        user: null,
-        setUser: () => {}
-    }}>
-        {children}
+    <UserContext.Provider value={{ user, toggleConnection }}>
+      {children}
     </UserContext.Provider>
-  )
+  );
 }
 
-export default UserContext
+export default UserContext;
